@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/ZambePy/Classifica-o-de-Galaxias/actions/workflows/ci.yml/badge.svg)](https://github.com/ZambePy/Classifica-o-de-Galaxias/actions/workflows/ci.yml)
 
+[English summary](README.en.md)
+
 Recebe a imagem de um objeto no céu e responde **o que ele é** — galáxia,
 nebulosa ou outra coisa — e, quando é galáxia ou nebulosa, **de que tipo**.
 Quando a imagem não se parece com nada que o modelo aprendeu, ele diz isso em
@@ -30,7 +32,8 @@ O repositório traz o **classificador** (Python, PyTorch, API FastAPI) e o
               ponta a ponta: 89,4% de rótulo final correto
 ```
 
-Projeto acadêmico de dois estudantes de curso técnico de IA. O objetivo não é
+Projeto acadêmico, aberto e sem fins lucrativos, de dois estudantes de curso
+técnico de IA: Gabriel Zambe e João Gava Pinheiro. O objetivo não é
 competir com modelos astronômicos especializados, e sim construir um
 **baseline reprodutível e honesto** — documentado a ponto de outra pessoa
 repetir os números, e com as limitações medidas em vez de escondidas.
@@ -53,6 +56,7 @@ repetir os números, e com as limitações medidas em vez de escondidas.
 - [Roteiro](#roteiro)
 - [Desenvolvimento](#desenvolvimento)
 - [Referências](#referências)
+- [Como citar e contribuir](#como-citar-e-contribuir)
 - [Licença](#licença)
 
 ---
@@ -702,6 +706,14 @@ Estão documentados no próprio arquivo de teste, com o sintoma original.
   Out-of-Distribution Samples and Adversarial Attacks*, NeurIPS
 - Leung & Bovy (2019), *astroNN* — origem do Galaxy10 DECaLS
 - Walmsley et al. (2022), *Galaxy Zoo DECaLS*, *MNRAS* 509, 3966
+
+---
+
+## Como citar e contribuir
+
+Para citar, use o [`CITATION.cff`](CITATION.cff) (no GitHub, botão "Cite this
+repository"). Para contribuir ou relatar uma reprodução, veja o
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 

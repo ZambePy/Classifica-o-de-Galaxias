@@ -9,6 +9,11 @@ description = "Classificador hierarquico de objetos astronomicos (galaxias, nebu
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "Gabriel Zambe" }, { name = "João Gava Pinheiro" }]
+keywords = ["astronomy", "galaxy-morphology", "nebulae", "deep-learning", "out-of-distribution"]
+
+[project.urls]
+Repository = "https://github.com/ZambePy/Classifica-o-de-Galaxias"
 
 [tool.setuptools.packages.find]
 where = ["src"]

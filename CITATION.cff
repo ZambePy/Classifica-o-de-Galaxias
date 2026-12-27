@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se este projeto for útil no seu trabalho, cite-o assim."
+title: "GALAXIA: classificador hierárquico de objetos astronômicos"
+type: software
+authors:
+  - given-names: Gabriel
+    family-names: Zambe
+  - given-names: João
+    family-names: Gava Pinheiro
+version: 0.1.0
+date-released: "2026-09-27"
+license: MIT
+repository-code: "https://github.com/ZambePy/Classifica-o-de-Galaxias"
+keywords:
+  - astronomy
+  - galaxy morphology
+  - nebulae
+  - deep learning
+  - out-of-distribution detection
+  - reproducibility

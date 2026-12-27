@@ -14,9 +14,8 @@ galáxia, tipo da nebulosa) e um **aviso explícito** quando a imagem está fora
 do domínio em que o modelo foi treinado.
 
 Contexto: projeto acadêmico de dois estudantes de curso técnico de IA, feito
-por interesse próprio e para currículo, com a possibilidade de evoluir para
-um produto. Sem prazo rígido — o que favorece investir em reprodutibilidade e
-em uma estrutura que aguente crescer.
+por interesse próprio, sem fins lucrativos e com código aberto. Sem prazo
+rígido — o que favorece investir em reprodutibilidade.
 
 ### Critérios de sucesso
 
