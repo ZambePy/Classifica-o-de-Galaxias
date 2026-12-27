@@ -10,8 +10,8 @@ Nenhum exige retreino: todos leem um modelo ja treinado. Compare os tres com
 `scripts/compare_ood.py`.
 """
 
-from astro_classifier.ood.energy import confidence_from_energy, energy_score
-from astro_classifier.ood.mahalanobis import MahalanobisDetector, extract_features
+from importlib import import_module
+
 from astro_classifier.ood.msp import OODDetector, calibrate_threshold, evaluate_detector
 
 __all__ = [
@@ -23,3 +23,19 @@ __all__ = [
     "MahalanobisDetector",
     "extract_features",
 ]
+
+# energy e mahalanobis exigem PyTorch; o msp, so numpy. Importar os tres aqui
+# fazia `import astro_classifier.ood.msp` falhar sem o PyTorch - que e como o
+# CI roda. Por isso os dois primeiros so carregam quando alguem os pede.
+_TARDIOS = {
+    "energy_score": "energy",
+    "confidence_from_energy": "energy",
+    "MahalanobisDetector": "mahalanobis",
+    "extract_features": "mahalanobis",
+}
+
+
+def __getattr__(nome: str):
+    if nome in _TARDIOS:
+        return getattr(import_module(f"{__name__}.{_TARDIOS[nome]}"), nome)
+    raise AttributeError(f"module {__name__!r} has no attribute {nome!r}")

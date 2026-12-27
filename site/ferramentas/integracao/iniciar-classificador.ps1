@@ -1,10 +1,10 @@
-﻿# Liga a API do classificador (FastAPI do colega) para o site Cassyn usar.
+﻿# Liga a API do classificador (FastAPI) para o site Cassyn usar.
 # Uso (na pasta site\dashboard):  npm run dev:classificador
 #                                  npm run dev:classificador -- -Modo real
 #
 # Estrutura esperada:
-#   D:\cassyn\classificador\          <- repositório do colega (git clone); o site fica em site\
-#   D:\cassyn\modelos\checkpoints\   <- pacote dos modelos, FORA do repositório (como o colega recomenda)
+#   sua-pasta\Classifica-o-de-Galaxias\  <- este repositório (o site fica em site\)
+#   sua-pasta\modelos\checkpoints\      <- pacote dos modelos, FORA do repositório
 # Outra pasta de modelos:  npm run dev:classificador -- -Modo real -Modelos E:\meus-modelos
 #
 # - Modo mock: respostas simuladas, não precisa dos modelos (bom para testar o site).
@@ -24,8 +24,8 @@ $checkpoints = Join-Path $Modelos 'checkpoints'
 $py = Join-Path $repo '.venv\Scripts\python.exe'
 
 if (-not (Test-Path (Join-Path $repo 'src\astro_classifier'))) {
-  Write-Host "[x] Não achei o código do colega (src\astro_classifier) em $repo" -ForegroundColor Red
-  Write-Host "    A pasta site precisa estar dentro do git clone do repositório do colega." -ForegroundColor Yellow
+  Write-Host "[x] Não achei o código (src\astro_classifier) em $repo" -ForegroundColor Red
+  Write-Host "    A pasta site precisa estar dentro do git clone do repositório." -ForegroundColor Yellow
   exit 1
 }
 if (-not (Test-Path $py)) {

@@ -9,9 +9,12 @@
 # sozinho ja usa ~3 GB, e rodar dois ao mesmo tempo derruba a maquina.
 
 set -u
-cd "C:/Users/gabri/OneDrive/Desktop/REDE NEURAL GALAXIA"
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 PY="./.venv/Scripts/python.exe"
-LOGS="/c/astro-data/runs/_logs"
+[ -x "$PY" ] || PY="./.venv/bin/python"
+DADOS="$("$PY" -c 'from astro_classifier.paths import get_paths; print(get_paths().root.as_posix())' | tr -d '\r')"
+[ -n "$DADOS" ] || { echo "ambiente nao encontrado: rode scripts/setup_env antes"; exit 1; }
+LOGS="$DADOS/runs/_logs"
 mkdir -p "$LOGS"
 
 etapa() { echo; echo "############ $* ############"; date '+%H:%M:%S'; }
@@ -59,7 +62,7 @@ $PY scripts/evaluate_cascade.py 2>&1 | grep -vE "it/s\]|s/it\]" | grep -E "acura
 $PY scripts/analyze_shortcut.py 2>&1 | grep -vE "it/s\]|s/it\]" | grep -E "star_field|CONTROLE|AUROC|macro-F1"
 for d in mellinger panstarrs allwise; do
     echo "--- OOD vs $d ---"
-    $PY scripts/evaluate_ood.py --ood-dir "C:/astro-data/ood/$d" 2>&1 \
+    $PY scripts/evaluate_ood.py --ood-dir "$DADOS/ood/$d" 2>&1 \
         | grep -vE "it/s\]|s/it\]" | grep -E "AUROC|dominio (aceito|ACEITO)"
 done
 
@@ -72,7 +75,7 @@ tail -25 "$LOGS/m_exp.log"
 # -------------------------------------------------------------- 9. resumo
 etapa "9/9 FIM"
 echo "artefatos:"
-echo "  /c/astro-data/runs/_experiments/resultados.md"
-echo "  /c/astro-data/runs/_cascade/metrics.md"
-echo "  /c/astro-data/runs/<experimento>/metrics_test.md"
+echo "  $DADOS/runs/_experiments/resultados.md"
+echo "  $DADOS/runs/_cascade/metrics.md"
+echo "  $DADOS/runs/<experimento>/metrics_test.md"
 date '+%H:%M:%S'

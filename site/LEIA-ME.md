@@ -9,7 +9,7 @@ Site do projeto (antes "Projeto Galáxia"). Mostra galáxias, nebulosas e planet
 
 ## Como rodar
 
-O passo a passo completo está no `README.md` da raiz, na seção "Como executar". Resumo no Windows, na pasta `site\dashboard`:
+O passo a passo completo está no `README.md` da raiz, na seção "Rodando o site com a IA". Resumo no Windows, na pasta `site\dashboard`:
 
 ```powershell
 npm install

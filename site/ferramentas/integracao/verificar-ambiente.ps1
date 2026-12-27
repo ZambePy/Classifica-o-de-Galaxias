@@ -1,12 +1,11 @@
-﻿# Confere se a máquina está pronta para integrar o site Cassyn com o classificador do colega.
+﻿# Confere se a máquina está pronta para integrar o site Cassyn com o classificador.
 # Uso (na pasta site\dashboard):  npm run verificar
 # Só lê: não instala, não apaga e não muda nada.
 #
 # Estrutura esperada:
-#   D:\cassyn\classificador\          <- git clone do repositório do colega (abra o Claude Code aqui)
-#     site\                           <- o nosso site (vai para o repositório no commit)
-#     CLAUDE.md, .claude\, AUDITORIA.md, integracao\   <- só locais (escondidos do git)
-#   D:\cassyn\modelos\checkpoints\    <- pacote dos modelos, fora do repositório
+#   sua-pasta\Classifica-o-de-Galaxias\   <- este repositório (o site fica em site\)
+#   sua-pasta\modelos\checkpoints\       <- pacote dos modelos, fora do repositório
+# Outra pasta de modelos:  npm run verificar -- -Modelos C:\astro-data
 param([string]$Modelos = '')
 $ErrorActionPreference = 'Continue'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
@@ -33,11 +32,9 @@ if ($repo -match 'OneDrive|Dropbox|Google Drive') {
 }
 
 Titulo '1. Pastas'
-if ((Test-Path (Join-Path $repo '.git')) -and (Test-Path (Join-Path $repo 'src\astro_classifier'))) { Ok 'Git clone do repositório do colega' }
-else { Falha 'A pasta site não está dentro do git clone do colega' 'A pasta site precisa ficar dentro da pasta classificador (o git clone).' }
+if ((Test-Path (Join-Path $repo '.git')) -and (Test-Path (Join-Path $repo 'src\astro_classifier'))) { Ok 'Git clone do repositório' }
+else { Falha 'A pasta site não está dentro do git clone' 'A pasta site precisa ficar dentro da pasta do repositório.' }
 if (Test-Path (Join-Path $dash 'package.json')) { Ok 'site\dashboard' } else { Falha 'site\dashboard não encontrado' }
-if (Test-Path (Join-Path $repo 'CLAUDE.md')) { Ok 'CLAUDE.md (regras para o Claude Code)' } else { Falha 'CLAUDE.md não está na raiz do repositório' }
-if (Test-Path (Join-Path $repo '.claude\settings.json')) { Ok '.claude\settings.json (trava de commit)' } else { Falha '.claude\settings.json não está na raiz do repositório' 'Sem ele a trava de commit não funciona.' }
 
 Titulo '2. Node.js'
 $node = Get-Command node -ErrorAction SilentlyContinue
@@ -69,7 +66,7 @@ foreach ($f in 'object_best.pt', 'galaxy_best.pt', 'nebula_best.pt', 'ood_thresh
   if (Test-Path $p) {
     $mb = [math]::Round((Get-Item $p).Length / 1MB, 1)
     Ok "$f ($mb MB)"
-  } else { Falha "$f não encontrado" "Coloque o pacote do colega em $checkpoints" }
+  } else { Falha "$f não encontrado" "Coloque o pacote em $checkpoints" }
 }
 $ood = Join-Path $checkpoints 'ood_threshold.json'
 if (Test-Path $ood) {
@@ -87,18 +84,6 @@ foreach ($porta in 3001, 5173, 8000) {
     } catch { Aviso 'Porta 8000 ocupada por outro programa' }
   } else { Aviso "Porta $porta ocupada (talvez o site já esteja rodando)" }
 }
-
-Titulo '6. Git (só leitura)'
-if ((Test-Path (Join-Path $repo '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
-  # arquivos do colega que foram alterados (a pasta site é nossa; o README.md só ganha a seção "Como executar")
-  $mudou = & git -C $repo status --porcelain --untracked-files=no | Where-Object { $_ -notmatch '^.{3}"?(site/|README\.md$)' }
-  if ($mudou) { Aviso 'Há arquivos do colega alterados (o combinado é não mexer neles):'; $mudou | ForEach-Object { Write-Host "     $_" } }
-  else { Ok 'Nenhum arquivo do colega foi alterado' }
-  # arquivos só locais precisam estar escondidos do git
-  $visiveis = & git -C $repo status --porcelain --untracked-files=all -- CLAUDE.md .claude AUDITORIA.md integracao site/branding site/dashboard/client/public/logos
-  if ($visiveis) { Falha 'Arquivos que não vão para o repositório aparecem para o git (CLAUDE.md, .claude, AUDITORIA.md, integracao ou logos)' 'Rode de novo o bloco "Esconder do git" em integracao\LEIA-ME.md.' }
-  else { Ok 'Arquivos locais, marca e logos estão escondidos do git' }
-} else { Aviso 'Não consegui checar o git (git não instalado?)' }
 
 Write-Host ''
 if ($script:erros -eq 0) {

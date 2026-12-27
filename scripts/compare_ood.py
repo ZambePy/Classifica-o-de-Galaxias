@@ -30,7 +30,7 @@ CUIDADO HERDADO DE `evaluate_ood.py`, QUE VALE REPETIR
 
 `raw/other/non_astronomical` NAO serve como conjunto de fora: aquelas fotos
 foram TREINADAS como parte da classe `other`. O modelo as conhece. Usa-se
-`C:/astro-data/ood/*`, que sao levantamentos que o modelo nunca viu.
+`ASTRO_DATA_ROOT/ood/*`, que sao levantamentos que o modelo nunca viu.
 """
 
 from __future__ import annotations
@@ -39,6 +39,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+from astro_classifier.paths import get_paths
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -53,7 +55,7 @@ def main() -> int:
     parser.add_argument("--device", default=None)
     parser.add_argument(
         "--ood-root",
-        default="C:/astro-data/ood",
+        default=str(get_paths().root / "ood"),
         help="pasta com uma subpasta por conjunto de fora-de-dominio",
     )
     parser.add_argument(
@@ -80,7 +82,6 @@ def main() -> int:
     from astro_classifier.models.classifier import AstroClassifier
     from astro_classifier.ood.energy import confidence_from_energy
     from astro_classifier.ood.mahalanobis import MahalanobisDetector
-    from astro_classifier.paths import get_paths
 
     config = ExperimentConfig.from_yaml(args.config)
     device = resolve_device(args.device)

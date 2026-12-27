@@ -12,6 +12,8 @@ navegador (React) ──► Node.js / Express ──────────► 
                          └── taxonomia compartilhada: shared/taxonomy.json (rótulo da IA → aba)
 ```
 
+> As pastas `branding/`, `ferramentas/previa/` e `ferramentas/texturas-planetas/`, citadas abaixo, ficam só na máquina de quem cuida do site e não vêm no clone.
+
 | Pasta | O que tem |
 |---|---|
 | `client/` | Front-end React 19 + Vite 8 + React Router 7 |

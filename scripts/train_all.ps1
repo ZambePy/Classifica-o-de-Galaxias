@@ -37,7 +37,8 @@ $Configs = [ordered]@{
 }
 
 $Stamp   = Get-Date -Format "yyyy-MM-dd_HHmm"
-$LogDir  = "C:\astro-data\runs\_logs"
+$Runs    = & $Python -c "from astro_classifier.paths import get_paths; print(get_paths().runs)"
+$LogDir  = Join-Path $Runs "_logs"
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $LogFile = Join-Path $LogDir "train_all_$Stamp.log"
 

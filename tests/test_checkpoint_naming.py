@@ -106,6 +106,11 @@ class TestAvisoBackboneDivergente:
     esperado. So o rotulo mentia.
     """
 
+    @pytest.fixture(autouse=True)
+    def _exige_torch(self):
+        # scripts/evaluate.py importa torch no topo; o CI roda sem ele.
+        pytest.importorskip("torch", reason="scripts/evaluate.py exige PyTorch")
+
     @staticmethod
     def _aviso(backbone_config: str, backbone_ckpt: str):
         import sys

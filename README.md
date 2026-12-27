@@ -1,9 +1,14 @@
 # GALAXIA — classificador hierárquico de objetos astronômicos
 
+[![CI](https://github.com/ZambePy/Classifica-o-de-Galaxias/actions/workflows/ci.yml/badge.svg)](https://github.com/ZambePy/Classifica-o-de-Galaxias/actions/workflows/ci.yml)
+
 Recebe a imagem de um objeto no céu e responde **o que ele é** — galáxia,
 nebulosa ou outra coisa — e, quando é galáxia ou nebulosa, **de que tipo**.
 Quando a imagem não se parece com nada que o modelo aprendeu, ele diz isso em
 vez de inventar uma resposta.
+
+O repositório traz o **classificador** (Python, PyTorch, API FastAPI) e o
+**Cassyn**, o site que o usa (React + Node.js, em [`site/`](site/LEIA-ME.md)).
 
 ```
                             imagem
@@ -38,6 +43,7 @@ repetir os números, e com as limitações medidas em vez de escondidas.
 - [O que torna este projeto diferente](#o-que-torna-este-projeto-diferente)
 - [Começando](#começando)
 - [Como usar](#como-usar)
+- [Rodando o site com a IA](#rodando-o-site-com-a-ia)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Como o sistema funciona](#como-o-sistema-funciona)
 - [Reproduzindo do zero](#reproduzindo-do-zero)
@@ -45,7 +51,9 @@ repetir os números, e com as limitações medidas em vez de escondidas.
 - [Decisões técnicas](#decisões-técnicas)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Roteiro](#roteiro)
+- [Desenvolvimento](#desenvolvimento)
 - [Referências](#referências)
+- [Licença](#licença)
 
 ---
 
@@ -60,6 +68,8 @@ repetir os números, e com as limitações medidas em vez de escondidas.
 
 Das 375 galáxias do teste, **todas as 375 foram classificadas corretamente**,
 com precisão de 1,000 — nada que não fosse galáxia foi chamado de galáxia.
+
+![Matriz de confusão da cascata completa, normalizada por linha](docs/images/confusao_cascata.png)
 
 Dataset: **42.437 imagens rotuladas** — 37.716 galáxias (Galaxy Zoo), 2.737
 nebulosas de oito catálogos e 1.984 em `other`. Há mais 23.862 imagens do
@@ -158,8 +168,8 @@ o atalho se sustenta pela ablação, não por aquele número.
 mas **não é necessária** para rodar a API em modo mock nem os testes.
 
 ```powershell
-git clone <url-do-repositorio>
-cd "REDE NEURAL GALAXIA"
+git clone https://github.com/ZambePy/Classifica-o-de-Galaxias.git
+cd Classifica-o-de-Galaxias
 
 powershell -ExecutionPolicy Bypass -File scripts\setup_env.ps1
 ```
@@ -231,10 +241,127 @@ Contrato completo em **[`docs/api.md`](docs/api.md)**.
 
 ---
 
+## Rodando o site com a IA
+
+O sistema tem duas partes que rodam juntas:
+
+| Parte | Pasta | Endereço |
+|---|---|---|
+| API de classificação (Python, FastAPI) | `src/astro_classifier/api` | `http://127.0.0.1:8000` |
+| Site Cassyn (React + Node.js) | `site/dashboard` | `http://localhost:5173` (desenvolvimento) ou `http://localhost:3001` (produção) |
+
+O navegador nunca fala direto com a API. Ele chama o servidor Node do site (`/api/classify`), que repassa a imagem para a API em `127.0.0.1:8000` e traduz a resposta para os nomes do site.
+
+### 1. O que instalar
+
+- Python 3.10 ou mais novo
+- Node.js 22.9 ou mais novo
+- Git
+
+### 2. Preparar a API
+
+Na raiz do repositório:
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File scripts\setup_env.ps1
+```
+
+```bash
+# Linux / macOS
+bash scripts/setup_env.sh
+```
+
+### 3. Colocar os modelos (só para o modo real)
+
+Os pesos não ficam no repositório. Crie a pasta `modelos/checkpoints` **ao lado** da pasta do repositório e coloque nela os 4 arquivos do treino:
+
+```
+sua-pasta/
+  Classifica-o-de-Galaxias/     <- este repositório
+  modelos/
+    checkpoints/
+      object_best.pt
+      galaxy_best.pt
+      nebula_best.pt
+      ood_threshold.json
+```
+
+Quem já treinou os modelos nesta máquina não precisa copiar nada: aponte para a
+pasta de `ASTRO_DATA_ROOT` com `npm run dev:classificador:real -- -Modelos C:\astro-data`.
+
+Sem os modelos, use o **modo simulado** (respostas de teste): o site mostra o selo "Dados simulados".
+
+### 4. Preparar o site
+
+```powershell
+cd site/dashboard
+npm install
+copy .env.example .env      # opcional: portas, limite de envios etc. (Linux/macOS: cp). Troque o MODEL_API_KEY
+npm run verificar           # Windows: confere se está tudo pronto
+```
+
+### 5. Ligar tudo
+
+**Windows, um terminal só** (na pasta `site/dashboard`):
+
+```powershell
+npm run dev:all        # site + API em modo simulado
+npm run dev:all:real   # site + API com os modelos
+```
+
+**Ou em dois terminais.** Terminal 1, a API:
+
+```powershell
+# Windows, na pasta site/dashboard
+npm run dev:classificador        # modo simulado
+npm run dev:classificador:real   # com os modelos
+```
+
+```bash
+# Linux / macOS, na raiz do repositório (sem ASTRO_API_MODE=real, liga em modo simulado)
+ASTRO_API_MODE=real ASTRO_DATA_ROOT=../modelos \
+  .venv/bin/python -m uvicorn astro_classifier.api.main:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+Terminal 2, o site:
+
+```powershell
+cd site/dashboard
+npm run dev
+```
+
+Abra `http://localhost:5173` e envie uma foto na tela "Enviar imagem".
+
+### 6. Versão de produção
+
+```powershell
+cd site/dashboard
+npm run build
+npm start
+```
+
+O site e a rota `/api` ficam em `http://localhost:3001`. A API precisa estar ligada ao mesmo tempo, sempre só em `127.0.0.1`, nunca aberta para a internet.
+
+### 7. Testes
+
+- **API:** na raiz do repositório, `.\.venv\Scripts\python -m pytest` (Windows) ou `.venv/bin/python -m pytest` (Linux / macOS)
+- **Site:** `npm run test:server`, em `site/dashboard`
+
+### Problemas comuns
+
+- **O site diz que a IA está fora do ar:** a API não está ligada na porta 8000.
+- **A API não liga no modo real:** falta algum dos 4 arquivos em `modelos/checkpoints`.
+- **O 1º envio demora alguns segundos:** os modelos carregam no 1º uso. Com `CLASSIFIER_WARMUP=1` no `.env` do site, eles já carregam quando o site liga.
+- **"Muitos envios seguidos":** o site aceita até 10 fotos por minuto por endereço (`CLASSIFY_PER_MINUTE` no `.env`).
+- **Porta ocupada:** feche o outro programa ou mude a porta (`PORT` no `.env` do site).
+
+---
+
 ## Estrutura do repositório
 
 ```
-REDE NEURAL GALAXIA/
+Classifica-o-de-Galaxias/
 │
 ├── configs/                        um YAML por modelo
 │   ├── level1_object.yaml          galáxia / nebulosa / outro
@@ -312,10 +439,14 @@ REDE NEURAL GALAXIA/
 │   ├── dataset/                    ⭐ o catálogo publicado
 │   │   ├── nebulae_catalog.csv     2.737 objetos, reconstrutível
 │   │   └── dataset_card.md         proveniência, filtros, vieses
+│   ├── images/                     figuras dos documentos
 │   ├── results.md                  ⭐ todas as medições
 │   ├── datasets.md                 ⭐ de onde vem cada imagem
 │   ├── api.md                      ⭐ contrato para o dashboard
 │   └── superpowers/specs/          o design do sistema
+├── site/                           Cassyn: o site que consome a API
+│   ├── dashboard/                  React (client/) + Node.js (server/)
+│   └── ferramentas/integracao/     scripts que ligam o site à API
 └── notebooks/
 ```
 
@@ -535,8 +666,10 @@ arquivo, métricas gravadas em JSON e somas de tabela contra o que os `.md`
 afirmam, e sai com código 1 se algo divergir.
 
 Os testes cobrem taxonomia, contrato da API, splits, métricas, cascata,
-detector, soft labels e nomes de arquivo — tudo que não precisa de GPU. O CI
-roda os dois a cada push, sem instalar o PyTorch.
+detector, soft labels e nomes de arquivo — tudo que não precisa de GPU. A cada
+push, o CI roda o lint e os testes do Python e os testes e o build do site. Ele
+não instala o PyTorch: os testes que dependem dele são pulados lá e rodam só
+localmente. O `check_docs.py` também é local, porque compara com os dados.
 
 Vários testes existem por causa de bugs reais que passaram despercebidos.
 Estão documentados no próprio arquivo de teste, com o sintoma original.
@@ -551,6 +684,8 @@ Estão documentados no próprio arquivo de teste, com o sintoma original.
 - van den Bergh (1966), *Catalogue of Reflection Nebulae*, AJ 71, 990
 - Lynds (1965), *Catalogue of Bright Nebulae*, ApJS 12, 163
 - Rodgers, Campbell & Whiteoak (1960), *Catalogue of Hα-emission regions*
+- Magakian (2003), *Merged catalogue of reflection nebulae*, A&A 399, 141
+- Kohoutek (2001), *Catalogue of Galactic Planetary Nebulae*
 - Acker et al. (1992), *Strasbourg-ESO Catalogue of Galactic Planetary Nebulae*
 - Green (2009), *A Catalogue of Galactic Supernova Remnants*
 - Harris (1996, ed. 2010), *Catalog of Milky Way Globular Clusters*
@@ -576,117 +711,3 @@ MIT — ver [LICENSE](LICENSE).
 
 O código é MIT. **As imagens obtidas de levantamentos astronômicos e catálogos
 seguem os termos de cada fonte** — verifique-os antes de redistribuir dados.
-
----
-
-## Como executar
-
-O sistema tem duas partes que rodam juntas:
-
-| Parte | Pasta | Endereço |
-|---|---|---|
-| API de classificação (Python, FastAPI) | `src/astro_classifier/api` | `http://127.0.0.1:8000` |
-| Site Cassyn (React + Node.js) | `site/dashboard` | `http://localhost:5173` (desenvolvimento) ou `http://localhost:3001` (produção) |
-
-O navegador nunca fala direto com a API. Ele chama o servidor Node do site (`/api/classify`), que repassa a imagem para a API em `127.0.0.1:8000` e traduz a resposta para os nomes do site.
-
-### 1. O que instalar
-
-- Python 3.10 ou mais novo
-- Node.js 22.9 ou mais novo
-- Git
-
-### 2. Preparar a API
-
-Na raiz do repositório:
-
-```powershell
-# Windows
-powershell -ExecutionPolicy Bypass -File scripts\setup_env.ps1
-```
-
-```bash
-# Linux / macOS
-bash scripts/setup_env.sh
-```
-
-### 3. Colocar os modelos (só para o modo real)
-
-Os pesos não ficam no repositório. Crie a pasta `modelos/checkpoints` **ao lado** da pasta do repositório e coloque nela os 4 arquivos do treino:
-
-```
-sua-pasta/
-  Classifica-o-de-Galaxias/     <- este repositório
-  modelos/
-    checkpoints/
-      object_best.pt
-      galaxy_best.pt
-      nebula_best.pt
-      ood_threshold.json
-```
-
-Sem os modelos, use o **modo simulado** (respostas de teste): o site mostra o selo "Dados simulados".
-
-### 4. Preparar o site
-
-```powershell
-cd site/dashboard
-npm install
-copy .env.example .env      # opcional: portas, limite de envios etc. (Linux/macOS: cp). Troque o MODEL_API_KEY
-npm run verificar           # Windows: confere se está tudo pronto
-```
-
-### 5. Ligar tudo
-
-**Windows, um terminal só** (na pasta `site/dashboard`):
-
-```powershell
-npm run dev:all        # site + API em modo simulado
-npm run dev:all:real   # site + API com os modelos
-```
-
-**Ou em dois terminais.** Terminal 1, a API:
-
-```powershell
-# Windows, na pasta site/dashboard
-npm run dev:classificador        # modo simulado
-npm run dev:classificador:real   # com os modelos
-```
-
-```bash
-# Linux / macOS, na raiz do repositório (sem ASTRO_API_MODE=real, liga em modo simulado)
-ASTRO_API_MODE=real ASTRO_DATA_ROOT=../modelos \
-  .venv/bin/python -m uvicorn astro_classifier.api.main:app --app-dir src --host 127.0.0.1 --port 8000
-```
-
-Terminal 2, o site:
-
-```powershell
-cd site/dashboard
-npm run dev
-```
-
-Abra `http://localhost:5173` e envie uma foto na tela "Enviar imagem".
-
-### 6. Versão de produção
-
-```powershell
-cd site/dashboard
-npm run build
-npm start
-```
-
-O site e a rota `/api` ficam em `http://localhost:3001`. A API precisa estar ligada ao mesmo tempo, sempre só em `127.0.0.1`, nunca aberta para a internet.
-
-### 7. Testes
-
-- **API:** na raiz do repositório, `.\.venv\Scripts\python -m pytest` (Windows) ou `.venv/bin/python -m pytest` (Linux / macOS)
-- **Site:** `npm run test:server`, em `site/dashboard`
-
-### Problemas comuns
-
-- **O site diz que a IA está fora do ar:** a API não está ligada na porta 8000.
-- **A API não liga no modo real:** falta algum dos 4 arquivos em `modelos/checkpoints`.
-- **O 1º envio demora alguns segundos:** os modelos carregam no 1º uso. Com `CLASSIFIER_WARMUP=1` no `.env` do site, eles já carregam quando o site liga.
-- **"Muitos envios seguidos":** o site aceita até 10 fotos por minuto por endereço (`CLASSIFY_PER_MINUTE` no `.env`).
-- **Porta ocupada:** feche o outro programa ou mude a porta (`PORT` no `.env` do site).

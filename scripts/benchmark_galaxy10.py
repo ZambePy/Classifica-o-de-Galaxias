@@ -73,9 +73,11 @@ import sys
 import time
 from pathlib import Path
 
+from astro_classifier.paths import get_paths
+
 REPO = Path(__file__).resolve().parents[1]
 
-H5_PADRAO = "C:/astro-data/external/Galaxy10_DECals.h5"
+H5_PADRAO = str(get_paths().root / "external" / "Galaxy10_DECals.h5")
 
 # Taxonomia oficial do Galaxy10 DECaLS, na ordem dos indices do arquivo.
 CLASSES_10 = [
@@ -351,14 +353,13 @@ def main() -> int:
     from astro_classifier.config import resolve_device
     from astro_classifier.data.transforms import eval_transforms, train_transforms
     from astro_classifier.models.backbone import build_backbone
-    from astro_classifier.paths import get_paths
     from astro_classifier.taxonomy import Level
 
     caminho_h5 = Path(args.h5)
     if not caminho_h5.exists():
         print(f"Arquivo nao encontrado: {caminho_h5}")
         print("\nBaixe com (2,6 GB):")
-        print("  curl -L -o C:/astro-data/external/Galaxy10_DECals.h5 \\")
+        print(f"  curl -L --create-dirs -o {caminho_h5} \\")
         print("    https://astro.utoronto.ca/~hleung/shared/Galaxy10/Galaxy10_DECals.h5")
         return 1
 
