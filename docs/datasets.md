@@ -115,7 +115,7 @@ labels**: usar a própria distribuição de votos como alvo, com KL-divergence n
 lugar de cross-entropy. A incerteza humana entra no treino.
 
 Isso é uma pergunta de pesquisa de verdade, e do tamanho certo para um
-trabalho de curso técnico:
+projeto deste porte:
 
 > Treinar com a distribuição completa de votos dos voluntários melhora o
 > desempenho de um classificador morfológico em relação a treinar com o rótulo

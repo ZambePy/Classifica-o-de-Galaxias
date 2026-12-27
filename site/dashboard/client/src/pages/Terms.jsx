@@ -4,7 +4,12 @@ import { usePrefs } from '../prefs.jsx';
 import TranslationNote from '../components/TranslationNote.jsx';
 import Sections from '../components/Sections.jsx';
 
-const Ph = ({ children }) => <span className="placeholder">{children}</span>;
+// Contato pelas issues do GitHub, que são públicas.
+const Contact = () => (
+  <a href={site.contactUrl} target="_blank" rel="noreferrer">
+    {site.contact}
+  </a>
+);
 
 // Termos de uso em linguagem simples (sessão 3). Base: Marco Civil da Internet, LGPD,
 // Lei de Direitos Autorais e ECA Digital — detalhes em pesquisa/04-base-legal.md.
@@ -20,8 +25,8 @@ function TermsPt() {
       <Sections>
         <h2 id="sobre">O que é o projeto</h2>
         <p>
-          O {site.name} é um projeto de estudo, gratuito e sem fins lucrativos, feito por <Ph>{site.responsible}</Ph> com
-          orientação de <Ph>{site.advisor}</Ph>. Ele usa inteligência artificial para separar fotos de galáxias e nebulosas
+          O {site.name} é um projeto de estudo, gratuito e sem fins lucrativos, feito por {site.responsible},
+          sem vínculo com escola, empresa ou instituição. Ele usa inteligência artificial para separar fotos de galáxias e nebulosas
           por tipo. Não tem propaganda e não vendemos nenhum dado.
         </p>
         <p>O projeto é independente. Não temos ligação oficial com a NASA, a ESA ou outras agências espaciais.</p>
@@ -95,13 +100,13 @@ function TermsPt() {
 
         <h2 id="lei">Leis e local para resolver problemas</h2>
         <p>
-          Seguimos as leis do Brasil. Se houver alguma disputa, ela será resolvida na cidade de <Ph>{site.city}</Ph>, ou na
-          cidade onde você mora, se preferir.
+          Seguimos as leis do Brasil. Se houver alguma disputa, ela pode ser resolvida na cidade onde você
+          mora.
         </p>
 
         <h2 id="contato">Contato</h2>
         <p>
-          Dúvidas, pedidos sobre seus dados ou denúncias: <Ph>{site.privacyEmail}</Ph>.
+          Dúvidas, pedidos sobre seus dados ou denúncias: <Contact />. A página é pública: não escreva dados pessoais nela.
         </p>
       </Sections>
     </>
@@ -121,8 +126,8 @@ function TermsEn() {
       <Sections>
         <h2 id="sobre">What the project is</h2>
         <p>
-          The {site.nameEn} is a free, non-profit study project made by <Ph>{site.responsible}</Ph> with guidance from{' '}
-          <Ph>{site.advisor}</Ph>. It uses artificial intelligence to sort photos of galaxies and nebulae by type. It has no
+          The {site.nameEn} is a free, non-profit study project made by {site.responsibleEn}, with no
+          link to any school, company or institution. It uses artificial intelligence to sort photos of galaxies and nebulae by type. It has no
           ads and we do not sell any data.
         </p>
         <p>The project is independent. We have no official link with NASA, ESA or other space agencies.</p>
@@ -196,13 +201,13 @@ function TermsEn() {
 
         <h2 id="lei">Laws and where to solve problems</h2>
         <p>
-          We follow the laws of Brazil. Any dispute will be handled in the city of <Ph>{site.city}</Ph>, or in the city where
-          you live, if you prefer.
+          We follow the laws of Brazil. Any dispute can be handled in the city where you
+          live.
         </p>
 
         <h2 id="contato">Contact</h2>
         <p>
-          Questions, data requests or reports: <Ph>{site.privacyEmail}</Ph>.
+          Questions, data requests or reports: <Contact />. The page is public: do not write personal data there.
         </p>
       </Sections>
     </>

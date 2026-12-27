@@ -136,7 +136,7 @@ Testes do servidor: `npm run test:server` (taxonomia, adaptador com os exemplos 
 API do classificador (porta 8000, só na rede interna): `GET /health`, `POST /predict`, documentação automática em `/docs`.
 
 ## Antes de publicar
-- Preencher os campos entre colchetes em `client/src/data/site.js` (responsável, e-mail de privacidade, comarca, hospedagem).
+- Acrescentar um e-mail privado de contato em `client/src/data/site.js` e dizer, em Privacidade, onde o site está hospedado.
 - Hospedar com HTTPS, de preferência com dados no Brasil ou na UE.
 - Trocar o armazenamento em arquivo (`server/lib/store.js`) por um banco de dados.
 - Ver a lista completa na página **/conformidade** do próprio painel.

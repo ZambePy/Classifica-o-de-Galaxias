@@ -2,8 +2,8 @@
 
 [Versão completa em português](README.md)
 
-An academic, non-profit, open-source project by two students of a technical
-course in AI. Given an image, it predicts whether the object is a galaxy, a
+An independent, non-profit, open-source research project by Gabriel Zambe and
+João Gava Pinheiro, with no institutional affiliation. Given an image, it predicts whether the object is a galaxy, a
 nebula or something else, then its type, and it can warn when the image falls
 outside the domain it was trained on. The goal is not state-of-the-art accuracy
 but a **reproducible, honest baseline** whose limitations are measured.

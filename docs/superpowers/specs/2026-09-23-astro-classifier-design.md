@@ -13,7 +13,7 @@ astronômico** ela contém, com um segundo nível de detalhe (morfologia da
 galáxia, tipo da nebulosa) e um **aviso explícito** quando a imagem está fora
 do domínio em que o modelo foi treinado.
 
-Contexto: projeto acadêmico de dois estudantes de curso técnico de IA, feito
+Contexto: projeto independente de pesquisa de uma dupla, feito
 por interesse próprio, sem fins lucrativos e com código aberto. Sem prazo
 rígido — o que favorece investir em reprodutibilidade.
 

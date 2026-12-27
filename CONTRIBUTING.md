@@ -1,6 +1,6 @@
 # Como contribuir
 
-Projeto acadêmico, aberto e sem fins lucrativos. Correções, críticas ao método,
+Projeto independente de pesquisa, aberto e sem fins lucrativos. Correções, críticas ao método,
 reproduções dos resultados e novos experimentos são bem-vindos.
 Issues and pull requests in English are welcome too.
 

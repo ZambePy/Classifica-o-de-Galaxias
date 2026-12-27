@@ -4,7 +4,12 @@ import { usePrefs } from '../prefs.jsx';
 import TranslationNote from '../components/TranslationNote.jsx';
 import Sections from '../components/Sections.jsx';
 
-const Ph = ({ children }) => <span className="placeholder">{children}</span>;
+// Contato pelas issues do GitHub, que são públicas.
+const Contact = () => (
+  <a href={site.contactUrl} target="_blank" rel="noreferrer">
+    {site.contact}
+  </a>
+);
 
 // Política de privacidade em linguagem simples (sessão 3), seguindo a LGPD.
 // A coluna "Por que podemos" traduz a base legal (LGPD art. 7º) para uma frase comum.
@@ -71,7 +76,7 @@ function PrivacyPt() {
 
         <h2 id="responsavel">Quem cuida dos seus dados</h2>
         <p>
-          Responsável: <Ph>{site.responsible}</Ph>. Contato: <Ph>{site.privacyEmail}</Ph>.
+          Responsáveis: {site.responsible}. Contato: <Contact />.
         </p>
 
         <h2 id="cookies">Cookies</h2>
@@ -83,7 +88,8 @@ function PrivacyPt() {
 
         <h2 id="compartilhamento">Com quem dividimos</h2>
         <p>
-          Com ninguém, a não ser a empresa que hospeda o site (<Ph>{site.hosting}</Ph>). Algumas fotos do painel podem ser
+          Com ninguém. O site ainda não está hospedado: ele roda no computador de quem o instala. Se isso mudar, vamos dizer aqui
+          qual empresa hospeda e onde ela fica. Algumas fotos do painel podem ser
           carregadas direto dos sites das agências espaciais, que recebem seu endereço de internet, como em qualquer site.
         </p>
         <p>
@@ -110,7 +116,8 @@ function PrivacyPt() {
           <li>Saber com quem dividimos seus dados.</li>
         </ul>
         <p>
-          Peça pelo e-mail <Ph>{site.privacyEmail}</Ph>. Respondemos em até 15 dias. Se não gostar da resposta, você pode
+          Abra um pedido em <Contact />. Essa página é pública, então não escreva dados pessoais nela: diga só que quer falar sobre
+          seus dados e combinamos um canal privado. Respondemos em até 15 dias. Se não gostar da resposta, você pode
           reclamar com a ANPD em <a href="https://www.gov.br/anpd" target="_blank" rel="noreferrer">gov.br/anpd</a>.
         </p>
 
@@ -153,7 +160,7 @@ function PrivacyEn() {
 
         <h2 id="responsavel">Who looks after your data</h2>
         <p>
-          Responsible: <Ph>{site.responsible}</Ph>. Contact: <Ph>{site.privacyEmail}</Ph>.
+          Responsible: {site.responsibleEn}. Contact: <Contact />.
         </p>
 
         <h2 id="cookies">Cookies</h2>
@@ -165,7 +172,8 @@ function PrivacyEn() {
 
         <h2 id="compartilhamento">Who we share with</h2>
         <p>
-          No one, except the company that hosts the site (<Ph>{site.hosting}</Ph>). Some dashboard photos may load directly
+          No one. The site is not hosted yet: it runs on the computer of whoever installs it. If that changes, we will say here
+          which company hosts it and where it is based. Some dashboard photos may load directly
           from space agency websites, which receive your internet address, as with any website.
         </p>
         <p>
@@ -192,7 +200,8 @@ function PrivacyEn() {
           <li>Know who we share your data with.</li>
         </ul>
         <p>
-          Ask by email at <Ph>{site.privacyEmail}</Ph>. We reply within 15 days. If you are not happy with the answer, you can
+          Open a request at <Contact />. That page is public, so do not write personal data there: just say you want to talk about
+          your data and we will agree on a private channel. We reply within 15 days. If you are not happy with the answer, you can
           complain to the ANPD at <a href="https://www.gov.br/anpd" target="_blank" rel="noreferrer">gov.br/anpd</a>.
         </p>
 

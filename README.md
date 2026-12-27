@@ -32,8 +32,8 @@ O repositório traz o **classificador** (Python, PyTorch, API FastAPI) e o
               ponta a ponta: 89,4% de rótulo final correto
 ```
 
-Projeto acadêmico, aberto e sem fins lucrativos, de dois estudantes de curso
-técnico de IA: Gabriel Zambe e João Gava Pinheiro. O objetivo não é
+Projeto independente de pesquisa, aberto e sem fins lucrativos, feito por Gabriel
+Zambe e João Gava Pinheiro, sem vínculo com instituição de ensino ou empresa. O objetivo não é
 competir com modelos astronômicos especializados, e sim construir um
 **baseline reprodutível e honesto** — documentado a ponto de outra pessoa
 repetir os números, e com as limitações medidas em vez de escondidas.

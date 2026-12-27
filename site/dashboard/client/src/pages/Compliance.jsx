@@ -17,7 +17,8 @@ const ITEMS = [
   ['Proteção contra ataques ao site', 'Protection against attacks', 'LGPD', true],
   ['Sem propaganda e sem conversa entre usuários', 'No ads and no chat between users', 'ECA Digital', true],
   ['Deixar claro que não somos da NASA ou da ESA', 'Make clear we are not NASA or ESA', 'Regras das agências', true],
-  ['Preencher nome do responsável, e-mail e cidade', 'Fill in responsible name, email and city', 'LGPD', false],
+  ['Dizer quem são os responsáveis e como falar com eles', 'Say who is responsible and how to reach them', 'LGPD', true],
+  ['Ter um e-mail privado para pedidos sobre dados pessoais', 'Have a private email for personal data requests', 'LGPD', false],
   ['Site com cadeado (conexão segura)', 'Site with padlock (secure connection)', 'LGPD', false],
   ['Guardar os dados no Brasil ou na Europa', 'Store data in Brazil or Europe', 'LGPD', false],
   ['Botões para apagar e baixar seus dados', 'Buttons to delete and download your data', 'LGPD', false],
@@ -25,7 +26,7 @@ const ITEMS = [
   ['Plano para caso de vazamento de dados', 'Plan in case of a data leak', 'LGPD', false],
   ['Dizer qual empresa de IA o chat usa, quando houver', 'Say which AI company the chat uses, once chosen', 'LGPD', false],
   ['Pedir permissão e explicar o uso da câmera (aba Planetas)', 'Ask permission and explain camera use (Planets tab)', 'LGPD', false],
-  ['Revisão por um professor ou advogado', 'Review by a teacher or lawyer', 'Recomendado', false],
+  ['Revisão por um advogado', 'Review by a lawyer', 'Recomendado', false],
 ];
 
 const LAW_EN = {
